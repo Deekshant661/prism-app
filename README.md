@@ -129,7 +129,7 @@ cd prism-app
 flutter pub get
 
 # Configure environment
-echo 'API_BASE_URL=http://localhost:8000' > .env   # no .env.example is shipped; .env is a required asset
+cp .env.example .env   # .env is a required asset (gitignored)
 # Set API_BASE_URL:
 #   Emulator:        http://10.0.2.2:8000
 #   Physical device: http://192.168.x.x:8000  (your machine's LAN IP)
@@ -221,7 +221,7 @@ dev_dependencies:
 
 ### Testing
 
-Unit tests cover the model parsing, SIP calculation and formatters. They run offline with the Flutter SDK only. `.env` must exist (it is a declared asset; see Setup) or the asset bundle fails to build.
+Unit tests cover the model parsing, SIP calculation and formatters. They run offline with the Flutter SDK only. `.env` must exist (`cp .env.example .env`; it is a declared asset, see Setup) or the asset bundle fails to build.
 
 ```bash
 flutter pub get
