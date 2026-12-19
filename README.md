@@ -1,8 +1,8 @@
 # prism-app
 
-> Flutter mobile app for [Prism](https://github.com/your-username/prism-backend) — a personal mutual fund analytics platform for Indian markets.
+> Flutter mobile app for [Prism](https://github.com/Deekshant661/prism-backend) — a personal mutual fund analytics platform for Indian markets.
 
-> **Status:** In development. Targets the same backend API as [prism-web](https://github.com/your-username/prism-web).
+> **Status:** In development. Targets the same backend API as [prism-web](https://github.com/Deekshant661/prism-web).
 
 ---
 
@@ -115,21 +115,21 @@ Navigation uses a persistent `BottomNavigationBar` with tabs: Home · Rankings �
 ### Prerequisites
 
 - Flutter 3.x SDK ([install guide](https://docs.flutter.dev/get-started/install))
-- [prism-backend](https://github.com/your-username/prism-backend) running and reachable
+- [prism-backend](https://github.com/Deekshant661/prism-backend) running and reachable
 - For physical device: backend must be accessible on your local network (use LAN IP, not localhost)
 
 ### Setup
 
 ```bash
 # Clone the repo
-git clone https://github.com/your-username/prism-app
+git clone https://github.com/Deekshant661/prism-app
 cd prism-app
 
 # Install dependencies
 flutter pub get
 
 # Configure environment
-cp .env.example .env
+echo 'API_BASE_URL=http://localhost:8000' > .env   # no .env.example is shipped; .env is a required asset
 # Set API_BASE_URL:
 #   Emulator:        http://10.0.2.2:8000
 #   Physical device: http://192.168.x.x:8000  (your machine's LAN IP)
@@ -219,9 +219,18 @@ dev_dependencies:
 
 **SharedPreferences for watchlist only** — no local database (sqflite or Drift). All data comes from the API. SharedPreferences stores only a list of bookmarked fund IDs — simple, reliable, and impossible to get out of sync with the server.
 
+### Testing
+
+Unit tests cover the model parsing, SIP calculation and formatters. They run offline with the Flutter SDK only. `.env` must exist (it is a declared asset; see Setup) or the asset bundle fails to build.
+
+```bash
+flutter pub get
+flutter test
+```
+
 ---
 
 ## Related Repositories
 
-- [prism-backend](https://github.com/your-username/prism-backend) — FastAPI backend and data engine
-- [prism-web](https://github.com/your-username/prism-web) — React web dashboard
+- [prism-backend](https://github.com/Deekshant661/prism-backend) — FastAPI backend and data engine
+- [prism-web](https://github.com/Deekshant661/prism-web) — React web dashboard
